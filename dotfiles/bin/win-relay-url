@@ -1,0 +1,30 @@
+#!/bin/sh
+# Prints the work PC's screen-relay viewer URL, starting the SSH tunnel if it
+# is down. Shared by `win-view` (dotfiles/functions.sh) and the Rex
+# rex-win-view action.
+port=8081
+if ! nc -z 127.0.0.1 "$port" 2>/dev/null; then
+  nohup ssh -N -L "$port:127.0.0.1:$port" \
+    -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 work \
+    > /tmp/win-relay-tunnel.log 2>&1 &
+  echo $! > /tmp/win-relay-tunnel.pid
+  sleep 1
+  if ! nc -z 127.0.0.1 "$port" 2>/dev/null; then
+    echo "win-relay: tunnel failed, see /tmp/win-relay-tunnel.log" >&2
+    exit 1
+  fi
+fi
+# The token is read straight from the PC so a rotated token never lands on a
+# 401 page. PowerShell prints CRLF, and `open` turns the CR into %0D in the
+# URL fragment, which fails the viewer's ^[0-9a-f]{64}$ check and pops the
+# token prompt — hence the tr -d.
+token="$(ssh work 'Get-Content C:\Users\a1176\.local\state\screen-relay\default\token' 2>/dev/null | tr -d '\r\n')"
+if [ -z "$token" ]; then
+  # PC unreachable or relay down; a stale local copy beats nothing.
+  token="$(tr -d '\r\n' < "$HOME/win-relay.token" 2>/dev/null)"
+fi
+if [ -z "$token" ]; then
+  echo "win-relay: no token — is the PC up and screen-relay running?" >&2
+  exit 1
+fi
+printf 'http://127.0.0.1:%s/#token=%s\n' "$port" "$token"

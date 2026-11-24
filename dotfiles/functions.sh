@@ -459,6 +459,28 @@ psh51() {
   powershell.exe -NoLogo "$@"
 }
 
+# -------------------------------- #
+# Windows desktop viewer
+#
+# The work PC runs screen-relay (a live stream of its real desktop) behind
+# an SSH tunnel on 127.0.0.1:8081.
+#   `win-view` opens it in the default browser.
+#   In Rex, the `win_view` action (plugins/rex-win-view) floats it in a
+#   terminal-browser pane instead; agents trigger it with `rex do win_view`.
+# Both share the tunnel + fresh-token logic in dotfiles/bin/win-relay-url,
+# which also strips CR so the viewer's 64-hex token check passes.
+# -------------------------------- #
+
+win-relay-url() {
+  "$HOME/.config/dotfiles/bin/win-relay-url"
+}
+
+win-view() {
+  local url
+  url="$(win-relay-url)" || return 1
+  open "$url"
+}
+
 if [ -n "$ZSH_VERSION" ]; then
   setopt aliases
 else

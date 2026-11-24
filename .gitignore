@@ -96,3 +96,6 @@ rex/ssh_config
 # --- editor swap files: whitelisted folders would otherwise track them ---
 *.swp
 *.swx
+
+# --- macOS Finder metadata: the whitelisted folders would otherwise track it ---
+.DS_Store
