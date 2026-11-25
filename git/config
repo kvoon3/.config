@@ -27,6 +27,12 @@
 [includeIf "gitdir:~/a/weila-weekly/"]
 	path = kvoon9
 
+# The weila repo now lives at ~/voischat/work. Its linked worktrees resolve
+# GIT_DIR under ~/voischat/work/.git/worktrees/, so this one rule covers both
+# the main checkout and every worktree.
+[includeIf "gitdir:~/voischat/work/"]
+	path = kvoon9
+
 [hub]
 	protocol = ssh
 
