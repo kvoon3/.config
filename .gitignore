@@ -42,12 +42,16 @@ herdr/release-notes.json
 herdr/.plugins.lock
 herdr/plugins/
 
-# --- kitty: exclude backup files ---
-kitty/*.bak
+# --- kitty: exclude backup files (they carry a timestamp suffix, e.g. *.bak-20261202) ---
+kitty/*.bak*
 
-# --- lazygit: only config.yml is tracked; state.yml / logs stay machine-local ---
+# --- ghostty: exclude backup files ---
+ghostty/*.bak*
+
+# --- lazygit: only config.yml is tracked; state.yml / logs / backups stay machine-local ---
 lazygit/state.yml
 lazygit/*.log
+lazygit/*.bak*
 
 # --- karabiner: machine-local backups; nested .git removed so parent repo tracks config ---
 karabiner/automatic_backups/
@@ -90,7 +94,7 @@ dotfiles/.pi/agent/settings.json
 
 # --- rex: init.lua and ssh_config are written per machine by their installers ---
 rex/init.lua
-rex/*.bak
+rex/*.bak*
 rex/ssh_config
 
 # --- editor swap files: whitelisted folders would otherwise track them ---
