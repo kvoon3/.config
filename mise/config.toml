@@ -67,6 +67,19 @@ harper-ls = "2"
 # the no-downgrade rule reads as weaker evidence. Re-review before bumping.
 "npm:tsrs" = { version = "0.22.0-ts7.1.0-beta", trust_policy_excludes = ["tsrs@0.22.0-ts7.1.0-beta"] }
 
+# ── LSP servers & linters ──
+# nvim starts these in the *edited* project's cwd, so a project-local mise.toml
+# cannot provide them: mise shims resolve versions per directory and would fail
+# outside it. Keep them global.
+lua-language-server = "3"
+"npm:typescript-language-server" = "6"
+"npm:@vue/language-server" = "3"
+"npm:vscode-langservers-extracted" = "4" # css, html, json, eslint servers
+"npm:oxlint" = "1"
+oxfmt = "0"
+"github:tekumara/typos-lsp" = "0"
+rust-analyzer = "2026"
+
 # ── Git / CLI utilities ──
 gitu = "0"
 just = "latest"
