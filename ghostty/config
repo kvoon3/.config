@@ -27,6 +27,7 @@ palette = 13=#ecaad6
 palette = 14=#f591b2
 palette = 15=#ffffff
 font-size = 16
+font-family = OpenMono Nerd
 # font-family = JetBrainsMonoNerdFont
 # font-family = Noto Sans SC
 # custom-shader = ~/.config/ghostty/shaders/water_ripple.glsl
