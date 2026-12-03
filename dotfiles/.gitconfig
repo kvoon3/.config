@@ -17,3 +17,15 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[credential "https://origin.cursor.com/git"]
+	helper = 
+	helper = !/Users/kvoon/.local/bin/origin credential-helper
+[credential "https://origin.cursor.com"]
+	helper = 
+	helper = !/Users/kvoon/.local/bin/origin credential-helper
+[http "https://origin.cursor.com"]
+	postBuffer = 67108864
+[fetch]
+	uriprotocols = https
+[transfer]
+	bundleURI = true
