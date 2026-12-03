@@ -33,6 +33,8 @@ export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 eval "$(/Users/kvoon/.local/bin/mise activate zsh)"
 [ -f ~/.config/dotfiles/.secrets.zsh ] && source ~/.config/dotfiles/.secrets.zsh
+# Weila Work env rendered from 1Password by `pnpm env:setup` in ~/voischat/work
+[ -f ~/.voischat/env.sh ] && source ~/.voischat/env.sh
 
 # Workaround: terminal-browser v0.13.4 runs `action` passthrough without --cdp,
 # so agent-browser drives its own blank Chrome instead of the terminal browser,
