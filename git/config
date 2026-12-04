@@ -33,6 +33,10 @@
 [includeIf "gitdir:~/voischat/"]
 	path = kvoon9
 
+# Windows checkouts live under ~/code/voischat instead.
+[includeIf "gitdir:~/code/voischat/"]
+	path = kvoon9
+
 [hub]
 	protocol = ssh
 
