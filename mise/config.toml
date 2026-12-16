@@ -39,7 +39,7 @@ github_attestations = false
 "~/.kimi-code" = { source = "~/.config/dotfiles/.kimi-code", mode = "symlink-each" }
 
 [tools]
-bun = "1.4.0"
+bun = "1.4.5"
 # The mr_boxington cargo wrapper is only enabled in config.macos.toml.
 rust = "1"
 uv = "latest"
@@ -127,7 +127,7 @@ grok = "latest"
 "npm:freebuff" = { version = "0.2.36", trust_policy_excludes = ["freebuff@0.2.36"] }
 
 # ── Node dev helpers ──
-node = "24"
+node = "26"
 nub = "latest"
 "npm:tsx" = "latest"
 "aqua:sharkdp/fd" = "latest"
