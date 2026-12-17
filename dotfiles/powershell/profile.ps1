@@ -21,8 +21,8 @@ if ($PSVersionTable.PSVersion.Major -lt 6) {
     $PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
 }
 
-# mise shims, appended: a shim that shares a name with a system binary must not
-# shadow it. Not `mise activate`, which prepends one path per installed tool.
+# mise shims, appended: fallback for Windows PowerShell 5.1 (and if `mise` is
+# not on PATH). pwsh 7+ runs `mise activate pwsh` below instead.
 $miseShims = Join-Path $env:LOCALAPPDATA 'mise\shims'
 if ((Test-Path -LiteralPath $miseShims) -and ($env:PATH -split ';') -notcontains $miseShims) {
     $env:PATH = "$env:PATH;$miseShims"
@@ -40,6 +40,12 @@ try {
         }
     }
 } catch { }
+
+# mise activation for pwsh 7+. Runs after the cwd fallback above because it
+# shells out to mise.exe, which cannot start in a UNC cwd. 5.1 keeps the shims.
+if (($PSVersionTable.PSVersion.Major -ge 7) -and (Get-Command mise -ErrorAction SilentlyContinue)) {
+    mise activate pwsh | Out-String | Invoke-Expression
+}
 
 if (-not $Interactive) {
     $ProgressPreference = 'SilentlyContinue'
